@@ -6,9 +6,6 @@ local term = require("term")
 local event = require("event")
 local keyboard = require("keyboard")
 
-package.loaded['debug'] = nil
-local debug = require("debug")
-
 gpu.setResolution(math.max(gridY, 19),gridX+3)
 
 local realgrid = nil
