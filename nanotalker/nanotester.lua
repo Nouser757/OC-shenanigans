@@ -33,7 +33,7 @@ for i=1, total do
     m.broadcast(port, "nanomachines", "getActiveEffects")
     e = {event.pull("modem_message")}
     local eff = recv(table.unpack(e))
-    f:write(tostring(i).." - "..eff.."\n")
+    if eff ~= "{}" then f:write(tostring(i).." - "..eff.."\n") end
     m.broadcast(port, "nanomachines", "setInput", i, false)
     e = {event.pull("modem_message")}
   end
@@ -50,7 +50,7 @@ for i=1, total do
       m.broadcast(port, "nanomachines", "getActiveEffects")
       e = {event.pull("modem_message")}
       local eff = recv(table.unpack(e))
-      f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n")
+      if eff ~= "{}" then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end
       m.broadcast(port, "nanomachines", "setInput", i, false)
       e = {event.pull("modem_message")}
       m.broadcast(port, "nanomachines", "setInput", j, false)
