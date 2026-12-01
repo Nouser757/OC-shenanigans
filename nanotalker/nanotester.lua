@@ -59,7 +59,7 @@ for i=1, total do
         m.broadcast(port, "nanomachines", "getActiveEffects")
         e = {event.pull("modem_message")}
         local eff = recv(table.unpack(e))
-        if eff ~= "{}" then if not intab(done, eff) then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end end
+        if eff ~= "{}" then if not intab(done, eff) then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") table.insert(done, eff) end end
         m.broadcast(port, "nanomachines", "setInput", j, false)
         e = {event.pull("modem_message")}
 
