@@ -1,0 +1,39 @@
+local term = require("term")
+local filesystem = require("filesystem")
+
+local selection = nil
+local target = nil
+local programs = {"nousweeper", "portau"}
+
+term.clear()
+print("Welcome to the Nousware Installer!")
+print("MENU:")
+print("1: Nousweeper")
+print("2: Portau")
+print()
+while true do
+  print()
+  io.write("Which program # would you like to install? > ")
+  selection = io.read()
+  if selection == "1" or selection == "2" then selection = tonumber(selection) break end
+end
+
+while true do
+  print()
+  io.write("Where would you like to install the program? [Leave blank for /home/"..programs[selection].."] > ")
+  target = io.read()
+  if target == "" then target = install.to .. "home/" .. programs[selection]
+  else target = install.to .. target end
+  break
+end
+
+if not filesystem.exists(target) then
+  filesystem.makeDirectory(target)
+end
+
+local source = install.from .. programs[selection] .. "/"
+
+for f in filesystem.list(source) do
+  print("copying "..source..f.." to "..target.."/"..f)
+  filesystem.copy(source .. f, target .. "/" .. f)
+end
