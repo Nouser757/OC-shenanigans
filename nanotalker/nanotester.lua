@@ -1,0 +1,61 @@
+local term = require('term')
+local component = require("component")
+local m = component.modem
+local event = require("event")
+local fs = require("filesystem")
+
+local port = 5450
+
+m.setStrength(2)
+m.open(port)
+
+local f = io.open("nano.txt", "w")
+local skip = {[1]=true}
+
+function recv(_, _, _, _, _, ...)
+  local args = {...}
+  print(args[3])
+  return args[3]
+end
+
+m.broadcast(port, "nanomachines", "setResponsePort", port)
+local e = {event.pull("modem_message")}
+
+m.broadcast(port, "nanomachines", "getTotalInputCount")
+e = {event.pull("modem_message")}
+local total = recv(table.unpack(e))
+
+for i=1, total do
+  if not skip[i] then
+    m.broadcast(port, "nanomachines", "setInput", i, true)
+    e = {event.pull("modem_message")}
+    print(i)
+    m.broadcast(port, "nanomachines", "getActiveEffects")
+    e = {event.pull("modem_message")}
+    local eff = recv(table.unpack(e))
+    f:write(tostring(i).." - "..eff.."\n")
+    m.broadcast(port, "nanomachines", "setInput", i, false)
+    e = {event.pull("modem_message")}
+  end
+end
+
+for i=1, total do
+  for j=i+1, total do
+    if not skip[i] and not skip[j] then
+      m.broadcast(port, "nanomachines", "setInput", i, true)
+      e = {event.pull("modem_message")}
+      m.broadcast(port, "nanomachines", "setInput", j, true)
+      e = {event.pull("modem_message")}
+      print(tostring(i)..'-'..tostring(j))
+      m.broadcast(port, "nanomachines", "getActiveEffects")
+      e = {event.pull("modem_message")}
+      local eff = recv(table.unpack(e))
+      f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n")
+      m.broadcast(port, "nanomachines", "setInput", i, false)
+      e = {event.pull("modem_message")}
+    end
+  end
+end
+
+f:close()
+m.close(port)
