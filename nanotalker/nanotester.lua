@@ -11,11 +11,19 @@ m.open(port)
 
 local f = io.open("nano.txt", "w")
 local skip = {[1]=true}
+local done = {}
 
 local function recv(_, _, _, _, _, ...)
   local args = {...}
   print(args[3])
   return args[3]
+end
+
+local function intab(t, x)
+  for _, v in ipairs(t) do
+    if x == v then return true end
+  end
+  return false
 end
 
 m.broadcast(port, "nanomachines", "setResponsePort", port)
@@ -50,7 +58,7 @@ for i=1, total do
       m.broadcast(port, "nanomachines", "getActiveEffects")
       e = {event.pull("modem_message")}
       local eff = recv(table.unpack(e))
-      if eff ~= "{}" then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end
+      if eff ~= "{}" then if not intab(done, eff) then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end end
       m.broadcast(port, "nanomachines", "setInput", i, false)
       e = {event.pull("modem_message")}
       m.broadcast(port, "nanomachines", "setInput", j, false)
