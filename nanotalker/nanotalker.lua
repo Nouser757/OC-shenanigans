@@ -8,7 +8,7 @@ local port = 5450
 m.setStrength(2)
 m.open(port)
 
-function recv(_, _, _, _, _, ...)
+local function recv(_, _, _, _, _, ...)
   for _, x in ipairs({...}) do
     print(x)
   end
@@ -54,7 +54,7 @@ while true do
   elseif cmd == "quit" then
     break
   end
-  local e = {event.pull(1, "modem_message")}
+  local e = {event.pull(2, "modem_message")}
   if e ~= nil then recv(table.unpack(e)) end
 end
 

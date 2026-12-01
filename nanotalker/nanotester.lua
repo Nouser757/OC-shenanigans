@@ -12,7 +12,7 @@ m.open(port)
 local f = io.open("nano.txt", "w")
 local skip = {[1]=true}
 
-function recv(_, _, _, _, _, ...)
+local function recv(_, _, _, _, _, ...)
   local args = {...}
   print(args[3])
   return args[3]
@@ -52,6 +52,8 @@ for i=1, total do
       local eff = recv(table.unpack(e))
       f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n")
       m.broadcast(port, "nanomachines", "setInput", i, false)
+      e = {event.pull("modem_message")}
+      m.broadcast(port, "nanomachines", "setInput", j, false)
       e = {event.pull("modem_message")}
     end
   end
