@@ -67,6 +67,7 @@ end
 end
 
 function handle_touch(_, _, x, y, c, _)
+  if lost then return false end
   if y == 1 then
     if x > math.max(14, gridY-5) then
       invtouch = not invtouch
