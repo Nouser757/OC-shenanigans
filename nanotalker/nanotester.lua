@@ -48,22 +48,25 @@ for i=1, total do
 end
 
 for i=1, total do
-  for j=i+1, total do
-    if not skip[i] and not skip[j] then
-      m.broadcast(port, "nanomachines", "setInput", i, true)
-      e = {event.pull("modem_message")}
-      m.broadcast(port, "nanomachines", "setInput", j, true)
-      e = {event.pull("modem_message")}
-      print(tostring(i)..'-'..tostring(j))
-      m.broadcast(port, "nanomachines", "getActiveEffects")
-      e = {event.pull("modem_message")}
-      local eff = recv(table.unpack(e))
-      if eff ~= "{}" then if not intab(done, eff) then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end end
-      m.broadcast(port, "nanomachines", "setInput", i, false)
-      e = {event.pull("modem_message")}
-      m.broadcast(port, "nanomachines", "setInput", j, false)
-      e = {event.pull("modem_message")}
+  if not skip[i] then
+    m.broadcast(port, "nanomachines", "setInput", i, true)
+    e = {event.pull("modem_message")}
+    for j=i+1, total do
+      if not skip[j] and not skip[tostring(i).."-"..tostring(j)] then
+        m.broadcast(port, "nanomachines", "setInput", j, true)
+        e = {event.pull("modem_message")}
+        print(tostring(i)..'-'..tostring(j))
+        m.broadcast(port, "nanomachines", "getActiveEffects")
+        e = {event.pull("modem_message")}
+        local eff = recv(table.unpack(e))
+        if eff ~= "{}" then if not intab(done, eff) then f:write(tostring(i).."-"..tostring(j).." - "..eff.."\n") end end
+        m.broadcast(port, "nanomachines", "setInput", j, false)
+        e = {event.pull("modem_message")}
+
+      end
     end
+    m.broadcast(port, "nanomachines", "setInput", i, false)
+    e = {event.pull("modem_message")}
   end
 end
 
