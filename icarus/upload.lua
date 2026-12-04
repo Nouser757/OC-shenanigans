@@ -4,7 +4,7 @@ local targ = args[1]
 local name = args[2]
 local dist = args[3]
 
-if not targ or not name then print("Usage: upload <robot name> <program> [distance=8]") return end
+if not targ or not name then print("Usage: upload <program> <robot/drone name> [distance=8]") return end
 
 local component = require("component")
 local modem = component.modem
