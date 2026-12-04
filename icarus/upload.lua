@@ -1,7 +1,7 @@
 local args = {...}
 
-local targ = args[1]
-local name = args[2]
+local name = args[1]
+local targ = args[2]
 local dist = args[3]
 
 if not targ or not name then print("Usage: upload <program> <robot/drone name> [distance=8]") return end
